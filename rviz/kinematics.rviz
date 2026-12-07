@@ -37,10 +37,11 @@ Visualization Manager:
     - Class: rviz_default_plugins/InteractiveMarkers
       Name: IK 목표점
       Enabled: true
-      Update Topic: /ik_target/update
+      Interactive Markers Namespace: /ik_target
       Show Descriptions: false
       Show Axes: false
       Show Visual Aids: true
+      Enable Transparency: true
       Value: true
   Enabled: true
   Global Options:
