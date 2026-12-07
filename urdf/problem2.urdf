@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="problem2">
+  <material name="base">
+    <color rgba="0.35 0.40 0.48 1" />
+  </material>
+  <material name="joint">
+    <color rgba="0.95 0.55 0.18 1" />
+  </material>
+  <material name="arm">
+    <color rgba="0.16 0.46 0.72 1" />
+  </material>
+  <material name="rod">
+    <color rgba="0.73 0.79 0.83 1" />
+  </material>
+  <material name="tool">
+    <color rgba="0.12 0.65 0.49 1" />
+  </material>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 -0.085" rpy="0 0 0" />
+      <geometry>
+        <box size="0.28 0.28 0.08" />
+      </geometry>
+      <material name="base" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.0425" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.085" length="0.085" />
+      </geometry>
+      <material name="base" />
+    </visual>
+  </link>
+  <link name="link1">
+    <visual>
+      <origin xyz="0.5 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="1 0.075 0.055" />
+      </geometry>
+      <material name="arm" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.065" length="0.085" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <link name="link2">
+    <visual>
+      <origin xyz="0.4 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.8 0.075 0.055" />
+      </geometry>
+      <material name="arm" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.065" length="0.085" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <link name="link3">
+    <visual>
+      <origin xyz="0.15 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.3 0.075 0.055" />
+      </geometry>
+      <material name="arm" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.065" length="0.085" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <link name="link4">
+    <visual>
+      <origin xyz="-0.0225 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.045 0.1 0.06" />
+      </geometry>
+      <material name="tool" />
+    </visual>
+  </link>
+  <joint name="joint1" type="revolute">
+    <parent link="base_link" />
+    <child link="link1" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="1" />
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="link1" />
+    <child link="link2" />
+    <origin xyz="1 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="1" />
+  </joint>
+  <joint name="joint3" type="revolute">
+    <parent link="link2" />
+    <child link="link3" />
+    <origin xyz="0.8 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="1" />
+  </joint>
+  <joint name="joint4" type="fixed">
+    <parent link="link3" />
+    <child link="link4" />
+    <origin xyz="0.3 0 0" rpy="0 0 0" />
+  </joint>
+</robot>

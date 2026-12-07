@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="problem3">
+  <material name="base">
+    <color rgba="0.35 0.40 0.48 1" />
+  </material>
+  <material name="joint">
+    <color rgba="0.95 0.55 0.18 1" />
+  </material>
+  <material name="arm">
+    <color rgba="0.16 0.46 0.72 1" />
+  </material>
+  <material name="rod">
+    <color rgba="0.73 0.79 0.83 1" />
+  </material>
+  <material name="tool">
+    <color rgba="0.12 0.65 0.49 1" />
+  </material>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 -0.03" rpy="0 0 0" />
+      <geometry>
+        <box size="0.26 0.26 0.06" />
+      </geometry>
+      <material name="base" />
+    </visual>
+  </link>
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0 0.425" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.055" length="0.85" />
+      </geometry>
+      <material name="base" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.09" length="0.055" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <link name="link2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.15 0.14 0.1" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0.175 0" rpy="-1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.044" length="0.35" />
+      </geometry>
+      <material name="arm" />
+    </visual>
+  </link>
+  <link name="link3">
+    <visual>
+      <origin xyz="0 0 -0.18" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.022" length="0.36" />
+      </geometry>
+      <material name="rod" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.015" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.07 0.03" />
+      </geometry>
+      <material name="tool" />
+    </visual>
+  </link>
+  <joint name="joint1" type="revolute">
+    <parent link="base_link" />
+    <child link="link1" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="1" />
+  </joint>
+  <joint name="joint2" type="prismatic">
+    <parent link="link1" />
+    <child link="link2" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0.15" upper="0.75" effort="10" velocity="1" />
+  </joint>
+  <joint name="joint3" type="prismatic">
+    <parent link="link2" />
+    <child link="link3" />
+    <origin xyz="0 0 0" rpy="-1.5707963267949 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0.25" upper="0.65" effort="10" velocity="1" />
+  </joint>
+</robot>
