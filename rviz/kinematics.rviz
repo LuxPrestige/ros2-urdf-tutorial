@@ -28,27 +28,17 @@ Visualization Manager:
       Value: true
     - Class: rviz_default_plugins/TF
       Name: TF
-      Enabled: true
+      Enabled: false
       Show Axes: true
       Show Arrows: true
       Show Names: true
       Marker Scale: 0.2
-      Value: true
-    - Class: rviz_default_plugins/Marker
-      Name: FK XYZ
-      Enabled: true
-      Topic:
-        Value: /fk_label
-        Reliability Policy: Reliable
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Depth: 5
-      Value: true
+      Value: false
     - Class: rviz_default_plugins/InteractiveMarkers
-      Name: IK Target
+      Name: IK 목표점
       Enabled: true
       Update Topic: /ik_target/update
-      Show Descriptions: true
+      Show Descriptions: false
       Show Axes: false
       Show Visual Aids: true
       Value: true
